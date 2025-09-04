@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Course Registration Form</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f7f7f7;
+    padding: 20px;
+  }
+  .container {
+    max-width: 500px;
+    background: white;
+    padding: 20px;
+    margin: 0 auto;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+  }
+  input[type="text"],
+  input[type="email"],
+  select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 6px;
+    box-sizing: border-box;
+  }
+  button {
+    margin-top: 20px;
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  button:hover {
+    background: #218838;
+  }
+  .error {
+    color: red;
+    font-size: 0.9em;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Course Registration Form</h2>
+  <form id="registrationForm" onsubmit="return validateForm()">
+    <label for="fullname">Full Name *</label>
+    <input type="text" id="fullname" name="fullname" />
+
+    <label for="email">Email *</label>
+    <input type="email" id="email" name="email" />
+
+    <label for="course">Select Course *</label>
+    <select id="course" name="course">
+      <option value="">-- Select --</option>
+      <option value="webdev">Web Development</option>
+      <option value="datasci">Data Science</option>
+      <option value="ai">Artificial Intelligence</option>
+      <option value="cloud">Cloud Computing</option>
+    </select>
+
+    <button type="submit">Register</button>
+    <p id="errorMsg" class="error"></p>
+  </form>
+</div>
+
+<script>
+  function validateForm() {
+    const fullname = document.getElementById('fullname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const course = document.getElementById('course').value;
+    const errorMsg = document.getElementById('errorMsg');
+    errorMsg.textContent = '';
+
+    if (!fullname) {
+      errorMsg.textContent = 'Please enter your full name.';
+      return false;
+    }
+
+    if (!email) {
+      errorMsg.textContent = 'Please enter your email.';
+      return false;
+    }
+
+    // Basic email regex validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      errorMsg.textContent = 'Please enter a valid email address.';
+      return false;
+    }
+
+    if (!course) {
+      errorMsg.textContent = 'Please select a course.';
+      return false;
+    }
+
+    alert('Registration successful!\nName: ' + fullname + '\nEmail: ' + email + '\nCourse: ' + course);
+    return true;
+  }
+</script>
+
+</body>
+</html>
